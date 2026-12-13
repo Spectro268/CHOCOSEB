@@ -31,12 +31,13 @@ section{padding:82px 5vw;background:var(--white);color:var(--ink)}
 .sub{font:italic 500 clamp(19px,2.2vw,24px)/1.45 'Cormorant Garamond',serif;text-align:center;margin:-10px auto 36px;max-width:36em;opacity:.88}
 [hidden]{display:none!important}
 
-/* ── Animaciones (elementos internos, portada, entrada a Productos y pestañas) ── */
+/* ── Animaciones ── */
 @keyframes up{to{transform:none}}
 @keyframes heroRise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 @keyframes heroFade{from{opacity:0}to{opacity:1}}
 @keyframes panelIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 @keyframes cardIn{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes slotPop{from{opacity:0;transform:scale(.75)}to{opacity:1;transform:scale(1)}}
 @keyframes dash{to{stroke-dashoffset:-60}}
 @keyframes pl{from{transform:scale(1);opacity:1}to{transform:scale(3);opacity:0}}
 
@@ -83,7 +84,7 @@ nav a:hover::after{transform:scaleX(1)}
 #cartBtn:hover b{background:var(--black);color:var(--lg)}
 .burger{display:none;background:none;border:1px solid var(--gold);color:var(--lg);border-radius:10px;width:36px;height:34px;font-size:18px;line-height:1;align-items:center;justify-content:center}
 
-/* ── Hero (única sección con animación de fondo en bandas) ── */
+/* ── Hero (única sección con animación de fondo) ── */
 .hero{height:100vh;min-height:560px;position:relative;background:var(--black);display:flex;gap:4px;overflow:hidden}
 .strip{flex:1;position:relative;overflow:hidden;transform:scaleY(0);transform-origin:bottom;animation:up 1.05s cubic-bezier(.7,0,.2,1) forwards;animation-delay:calc(var(--i)*.13s + .15s)}
 .strip i{position:absolute;top:0;bottom:0;left:calc(var(--i)*-20vw);width:100vw;background:radial-gradient(circle at calc(22% + var(--i)*14%) 42%,rgba(200,155,60,.22),rgba(14,13,11,.96));transition:background .8s ease}
@@ -100,7 +101,7 @@ nav a:hover::after{transform:scaleX(1)}
 .dots span{width:8px;height:8px;border-radius:8px;background:rgba(255,255,255,.35);transition:width .35s,background .35s}
 .dots .on{width:26px;background:var(--gold)}
 
-/* ── Intensidad (fondo fijo negro sin destellos) ── */
+/* ── Intensidad ── */
 #int{background:var(--black)}
 .int{display:grid;grid-template-columns:1fr 1.15fr;gap:6vw;max-width:1050px;margin:auto;align-items:center}
 .iph{position:relative;aspect-ratio:1;border-radius:50%;border:1px solid var(--gold);box-shadow:0 0 0 12px rgba(200,155,60,.1),0 28px 65px rgba(0,0,0,.55);background:radial-gradient(circle at 35% 30%,rgba(229,193,107,.22),rgba(14,13,11,.92));max-width:380px;width:100%;margin:auto;transition:background .45s ease}
@@ -179,7 +180,7 @@ nav a:hover::after{transform:scaleX(1)}
 .pdots span{width:8px;height:8px;border-radius:8px;background:rgba(255,255,255,.3);transition:width .3s,background .3s}
 .pdots .on{width:26px;background:var(--gold)}
 
-/* ── Tienda (Productos centrado verticalmente + 1 sola navegación + 1 categoría visible) ── */
+/* ── Tienda ── */
 .sh{min-height:clamp(220px,28vw,300px);display:flex;align-items:center;justify-content:center;padding:calc(74px + env(safe-area-inset-top,0px)) 5vw 20px;background:var(--black)}
 .sh h1{color:var(--white);font-size:clamp(46px,7vw,86px);letter-spacing:.06em;text-align:center;line-height:1}
 .shopNav{max-width:1160px;margin:auto;padding:24px 5vw 8px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
@@ -197,11 +198,11 @@ nav a:hover::after{transform:scaleX(1)}
 .shopPanel.ivoryPanel{max-width:none;background:var(--ivory);border-top:1px solid rgba(200,155,60,.25)}
 .shopPanel.ivoryPanel .panelInner{max-width:1160px;margin:auto}
 
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:24px}
-.grid.singleCenter{max-width:420px;margin:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(275px,1fr));gap:24px}
+.grid.singleCenter{max-width:440px;margin:auto}
 .pr{background:var(--white);border:1px solid rgba(200,155,60,.55);border-radius:16px;overflow:hidden;transition:border-color .22s,box-shadow .22s,transform .22s;display:flex;flex-direction:column}
 .pr:hover{border-color:var(--gold);box-shadow:0 14px 28px rgba(14,13,11,.1);transform:translateY(-2px)}
-.pic{height:122px;background:var(--black);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--lg);font-family:'Cormorant Garamond',serif;font-size:28px;letter-spacing:.08em;border-bottom:1px solid rgba(200,155,60,.35)}
+.pic{height:118px;background:var(--black);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--lg);font-family:'Cormorant Garamond',serif;font-size:28px;letter-spacing:.08em;border-bottom:1px solid rgba(200,155,60,.35)}
 .pic small{font:500 11px Jost,sans-serif;letter-spacing:.16em;color:rgba(255,255,255,.65);text-transform:uppercase}
 .pr .in{padding:18px 20px 22px;display:flex;flex-direction:column;gap:9px;flex:1}
 .pr h3{font-size:26px;font-weight:600;line-height:1.15;color:var(--ink)}
@@ -209,6 +210,11 @@ nav a:hover::after{transform:scaleX(1)}
 .price{font:600 26px 'Cormorant Garamond',serif;letter-spacing:.02em;color:var(--ink)}
 .optLbl{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;opacity:.72;margin-top:2px}
 select{font:inherit;padding:8px 10px;border-radius:10px;border:1px solid var(--gold);background:var(--white);color:var(--ink);font-size:14px}
+
+/* ── Selector único de base: CHOCOLATE / CHOCOLATE CON LECHE ── */
+.baseGroup{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.baseBtn{border:1px solid rgba(17,16,14,.22);background:var(--ivory);color:var(--ink);border-radius:10px;padding:8px 6px;font:600 11.5px Jost,sans-serif;letter-spacing:.06em;text-transform:uppercase;text-align:center;line-height:1.2;transition:background .2s,color .2s,border-color .2s}
+.baseBtn.on{background:var(--black);color:var(--lg);border-color:var(--black)}
 
 /* ── Selector de tamaño en Tabletas: PREMIUM (grande) / BASIC (medio) / MINI (pequeño) ── */
 .tierGroup{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:2px}
@@ -219,16 +225,21 @@ select{font:inherit;padding:8px 10px;border-radius:10px;border:1px solid var(--g
 .tierBtn.on strong{color:var(--lg)}
 .tierBtn.on span{color:rgba(255,255,255,.85);opacity:1}
 
-/* ── Casilla "¿Con licor?" ── */
-.licorChk{display:flex;align-items:center;gap:9px;padding:9px 12px;border:1px solid rgba(200,155,60,.45);border-radius:10px;background:var(--ivory);cursor:pointer;font-size:14px;color:var(--ink);margin-top:2px;transition:border-color .2s,background .2s}
+/* ── Casilla "¿Con licor?" + selector único (Whisky, Vodka, Pisco, Ron) ── */
+.licorBox{display:flex;flex-direction:column;gap:8px;margin-top:2px}
+.licorChk{display:flex;align-items:center;gap:9px;padding:9px 12px;border:1px solid rgba(200,155,60,.45);border-radius:10px;background:var(--ivory);cursor:pointer;font-size:14px;color:var(--ink);transition:border-color .2s,background .2s}
 .licorChk:hover{border-color:var(--gold)}
 .licorChk input{accent-color:var(--gold);width:17px;height:17px;cursor:pointer}
+.liqGroup{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;animation:panelIn .25s ease both}
+.liqBtn{border:1px solid rgba(200,155,60,.55);background:var(--white);color:var(--ink);border-radius:8px;padding:6px 4px;font:500 12.5px Jost,sans-serif;text-align:center;transition:background .2s,color .2s,border-color .2s}
+.liqBtn:hover{border-color:var(--gold);background:var(--ivory)}
+.liqBtn.on{background:var(--gold);color:var(--black);border-color:var(--gold);font-weight:600}
 
 .row{display:flex;gap:8px;margin-top:auto;padding-top:6px}
 .row .btn{width:100%;padding:10px 12px}
 
-/* ── Crea tu propia caja ── */
-.cbWrap{display:grid;grid-template-columns:1.35fr .9fr;gap:30px;align-items:start}
+/* ── Crea tu propia caja + Vista visual del estuche ── */
+.cbWrap{display:grid;grid-template-columns:1.35fr .92fr;gap:30px;align-items:start}
 .cbSteps{display:flex;flex-direction:column;gap:20px}
 .cbCard{background:var(--white);color:var(--ink);border:1px solid rgba(200,155,60,.55);border-radius:16px;padding:22px}
 .cbHead{display:flex;align-items:baseline;gap:10px;margin-bottom:14px;flex-wrap:wrap}
@@ -237,7 +248,7 @@ select{font:inherit;padding:8px 10px;border-radius:10px;border:1px solid var(--g
 .typeRow,.sizeRow{display:flex;flex-wrap:wrap;gap:10px}
 .typeBtn,.sizeBtn{border:1px solid rgba(17,16,14,.22);background:var(--ivory);color:var(--ink);border-radius:40px;padding:9px 18px;font-size:14px;font-weight:500;transition:background .2s,color .2s,border-color .2s}
 .typeBtn.on,.sizeBtn.on{background:var(--gold);color:var(--black);border-color:var(--gold);font-weight:600}
-.pctGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.pctGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
 .pctBtn{border:1px solid rgba(17,16,14,.2);background:var(--ivory);color:var(--ink);border-radius:12px;padding:12px 10px;text-align:left;transition:border-color .2s,background .2s,color .2s}
 .pctBtn b{display:block;font-family:'Cormorant Garamond',serif;font-size:24px;line-height:1.1}
 .pctBtn span{display:block;font-size:12.5px;opacity:.8;margin-top:2px}
@@ -256,16 +267,44 @@ select{font:inherit;padding:8px 10px;border-radius:10px;border:1px solid var(--g
 
 .cbSummary{position:sticky;top:88px;background:var(--black);color:var(--white);border:1px solid var(--gold);border-radius:18px;padding:24px}
 .cbSummary h3{font-size:28px;color:var(--lg);margin-bottom:4px}
-.cbMeter{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid rgba(200,155,60,.25);font-size:14.5px;gap:10px}
-.cbMeter b{color:var(--lg);font-size:15px;text-align:right}
-.cbSelList{margin:14px 0;min-height:64px;display:flex;flex-direction:column;gap:8px}
-.cbSelRow{display:flex;justify-content:space-between;font-size:14.5px;padding-bottom:6px;border-bottom:1px dashed rgba(255,255,255,.12)}
-.cbEmpty{font-size:14px;opacity:.68;font-style:italic}
+.cbVisualWrap{margin:14px 0 16px;padding:14px;border-radius:14px;background:var(--noir);border:1px solid rgba(200,155,60,.38)}
+.cbVisualLbl{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--lg);opacity:.88;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+.cbSlots{display:grid;gap:8px}
+.cbSlots.s4{grid-template-columns:repeat(2,1fr);max-width:210px;margin:auto}
+.cbSlots.s6{grid-template-columns:repeat(3,1fr)}
+.cbSlots.s8{grid-template-columns:repeat(4,1fr)}
+.cbSlots.s10{grid-template-columns:repeat(5,1fr)}
+.cbSlots.s12{grid-template-columns:repeat(4,1fr)}
+.cbSlot{aspect-ratio:1;border-radius:10px;border:1px dashed rgba(200,155,60,.35);background:rgba(255,255,255,.03);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px;text-align:center;color:rgba(255,255,255,.32);font-size:11px}
+.cbSlot.filled{border:1px solid var(--gold);background:radial-gradient(circle at 35% 30%,#4d361d,#1a120b 82%);color:var(--white);box-shadow:inset 0 1px 0 rgba(229,193,107,.35),0 4px 10px rgba(0,0,0,.35);animation:slotPop .28s cubic-bezier(.22,1,.36,1) both}
+.cbSlot.filled.milk{background:radial-gradient(circle at 35% 30%,#7c5732,#352212 82%)}
+.cbSlot.filled strong{font:600 13px 'Cormorant Garamond',serif;color:var(--lg);letter-spacing:.06em;line-height:1}
+.cbSlot.filled span{font-size:9.5px;letter-spacing:.04em;color:rgba(255,255,255,.88);line-height:1.1;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+.cbMeter{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid rgba(200,155,60,.25);font-size:14px;gap:10px}
+.cbMeter b{color:var(--lg);font-size:14.5px;text-align:right}
+.cbSelList{margin:12px 0;min-height:48px;display:flex;flex-direction:column;gap:6px}
+.cbSelRow{display:flex;justify-content:space-between;font-size:14px;padding-bottom:5px;border-bottom:1px dashed rgba(255,255,255,.12)}
+.cbEmpty{font-size:13.5px;opacity:.68;font-style:italic}
 .cbFoot{border-top:1px solid rgba(200,155,60,.25);padding-top:14px}
 .cbPriceLine{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
 .cbPriceLine span{font-size:14px;opacity:.82}
 .sumVal{font-family:'Cormorant Garamond',serif;font-size:32px;color:var(--lg);font-weight:600}
 .cbStatus{font-size:13.5px;color:var(--lg);margin-bottom:12px;min-height:20px}
+
+/* ── Tabla de detalles del chocolate al pie de cada sección de compra ── */
+.specBox{margin-top:42px;border:1px solid rgba(200,155,60,.5);border-radius:16px;background:var(--white);overflow:hidden}
+.specHead{background:var(--black);color:var(--white);padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid rgba(200,155,60,.35)}
+.specHead h3{font-size:24px;color:var(--lg);letter-spacing:.03em}
+.specHead span{font-size:12.5px;letter-spacing:.06em;opacity:.8}
+.specTableWrap{overflow-x:auto}
+.specTable{width:100%;border-collapse:collapse;font-size:14.5px;text-align:left}
+.specTable th{background:var(--ivory);color:var(--ink);font:600 12px Jost,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:12px 16px;border-bottom:1px solid rgba(200,155,60,.35)}
+.specTable td{padding:12px 16px;border-bottom:1px solid rgba(17,16,14,.09);color:var(--ink);vertical-align:middle}
+.specTable tr:last-child td{border-bottom:0}
+.specTable td strong{font-weight:600;color:var(--ink)}
+.specPill{display:inline-block;padding:2px 10px;border-radius:20px;font-size:12.5px;font-weight:500;background:var(--ivory);border:1px solid rgba(200,155,60,.5);color:var(--ink)}
+.specG{font:600 15px Jost,sans-serif;color:var(--ink)}
 
 /* ── Toast, Footer compacto, WhatsApp flotante y Carrito ── */
 #toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translate(-50%,120%);z-index:25;background:var(--black);color:var(--white);border:1px solid var(--gold);border-radius:40px;padding:10px 18px;display:flex;align-items:center;gap:12px;box-shadow:0 12px 30px rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:transform .3s cubic-bezier(.22,1,.36,1),opacity .3s ease;font-size:14px;max-width:92vw}
@@ -311,6 +350,7 @@ footer p{font-size:14px;letter-spacing:.03em;opacity:.9}
   #cartBtn::before{content:"🛒"}
   #cartBtn b{margin-left:4px}
   .sp,.howGrid,.pctGrid{grid-template-columns:1fr}
+  .liqGroup{grid-template-columns:repeat(2,1fr)}
 }
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important}}
 </style>
@@ -467,6 +507,7 @@ footer p{font-size:14px;letter-spacing:.03em;opacity:.9}
     <h2 data-t="c1_t"></h2>
     <p class="sub" data-t="c1_sub"></p>
     <div class="grid" id="gridInd"></div>
+    <div class="specBox" id="specInd"></div>
   </section>
 
   <!-- 2. CREA TU PROPIA CAJA -->
@@ -488,6 +529,7 @@ footer p{font-size:14px;letter-spacing:.03em;opacity:.9}
 
           <div class="cbCard">
             <div class="cbHead"><span class="cbTag" data-t="cb_s3"></span><h3 data-t="cb_h3"></h3></div>
+            <div class="baseGroup" id="cbBaseRow"></div>
             <div class="pctGrid" id="cbPctGrid"></div>
             <div class="pctHint" id="cbPctHint"></div>
           </div>
@@ -495,13 +537,21 @@ footer p{font-size:14px;letter-spacing:.03em;opacity:.9}
           <div class="cbCard">
             <div class="cbHead"><span class="cbTag" data-t="cb_s4"></span><h3 data-t="cb_h4"></h3></div>
             <div class="flList" id="cbFlList"></div>
-            <label class="licorChk"><input type="checkbox" id="cbLicor"><span data-t="licorQ"></span></label>
+            <div class="licorBox">
+              <label class="licorChk"><input type="checkbox" id="cbLicor"><span data-t="licorQ"></span></label>
+              <div class="liqGroup" id="cbLiqGroup" hidden></div>
+            </div>
           </div>
         </div>
 
         <aside class="cbSummary">
           <div class="cbHead"><span class="cbTag" data-t="cb_s5"></span><h3 data-t="cb_h5"></h3></div>
+          <div class="cbVisualWrap">
+            <div class="cbVisualLbl"><span data-t="cb_visLbl"></span><span id="cbVisCount"></span></div>
+            <div class="cbSlots" id="cbSlots"></div>
+          </div>
           <div class="cbMeter"><span data-t="cb_typeLbl"></span><b id="cbSumType"></b></div>
+          <div class="cbMeter"><span data-t="cb_baseLbl"></span><b id="cbSumBase"></b></div>
           <div class="cbMeter"><span data-t="cb_pctLbl"></span><b id="cbSumPct"></b></div>
           <div class="cbMeter"><span data-t="cb_licorLbl"></span><b id="cbSumLicor"></b></div>
           <div class="cbMeter"><span data-t="cb_progLbl"></span><b id="cbSumProg"></b></div>
@@ -513,6 +563,7 @@ footer p{font-size:14px;letter-spacing:.03em;opacity:.9}
           </div>
         </aside>
       </div>
+      <div class="specBox" id="specBox"></div>
     </div>
   </section>
 
@@ -521,13 +572,15 @@ footer p{font-size:14px;letter-spacing:.03em;opacity:.9}
     <h2 data-t="c3_t"></h2>
     <p class="sub" data-t="c3_sub"></p>
     <div class="grid" id="gridTab"></div>
+    <div class="specBox" id="specTab"></div>
   </section>
 
-  <!-- 4. BOCADOS DE CHOCOLATE (mismo fondo blanco y estilo que las demás secciones) -->
+  <!-- 4. BOCADOS DE CHOCOLATE -->
   <section class="shopPanel" id="panel-boc" hidden>
     <h2 data-t="c4_t"></h2>
     <p class="sub" data-t="c4_sub"></p>
     <div class="grid singleCenter" id="gridBoc"></div>
+    <div class="specBox" id="specBoc"></div>
   </section>
 </main>
 
@@ -566,18 +619,44 @@ footer p{font-size:14px;letter-spacing:.03em;opacity:.9}
 const NUM='51916013750';
 let L='es', cart={}, pctSel=70, rI=0, stI=0, sI=0, hov=0, busy=0, toastTimer=null;
 let activeShopTab='ind';
-let cbType='trufas', cbSize=4, cbPct=70, cbLicor=false, cbPick={};
+
+/* Pesos aproximados de referencia (fáciles de ajustar luego) */
+const GRAMS={
+  ind_trufa:18,
+  ind_choco:22,
+  ind_bombon:20,
+  box:{trufas:18,chocotejas:22,bombones:20},
+  tab:{premium:80,basic:50,mini:25},
+  boc_fs:50
+};
+
+/* Base de chocolate (selección única) y Licores (selección única al activar ¿Con licor?) */
+const BASES=[
+  {id:'dark',n:['CHOCOLATE','CHOCOLATE']},
+  {id:'milk',n:['CHOCOLATE CON LECHE','MILK CHOCOLATE']}
+];
+const LIQUORS=['Whisky','Vodka','Pisco','Ron'];
+
+/* Estado de selección por tarjeta */
+const cardBaseState={ind_trufa:'dark',ind_choco:'dark',ind_bombon:'dark',tab_sm:'dark',tab_cu:'dark',tab_ay:'dark',boc_fs:'dark'};
+const cardLiqOn={ind_trufa:false,ind_choco:false,ind_bombon:false};
+const cardLiqVal={ind_trufa:'Whisky',ind_choco:'Whisky',ind_bombon:'Whisky'};
+const tabTierState={tab_sm:'premium',tab_cu:'premium',tab_ay:'premium'};
+
+/* Estado de Crea tu propia caja */
+let cbType='trufas', cbSize=4, cbBase='dark', cbPct=70, cbLicor=false, cbLiqVal='Whisky', cbPick={};
 
 const $=s=>document.querySelector(s);
 const t=k=>(T[L]&&T[L][k])||'';
 const i=()=>L==='es'?0:1;
 const S=n=>'S/ '+Number(n).toFixed(2);
+const baseLabel=id=>{const b=BASES.find(x=>x.id===id)||BASES[0];return b.n[i()]};
 
 /* Únicos 3 sabores en todo el catálogo */
 const FLAVORS=[
-  {id:'pecana',n:['Pecana','Pecan'],d:['Con pecanas seleccionadas','With selected pecans']},
-  {id:'nuez',n:['Nuez','Walnut'],d:['Con nueces crocantes','With crunchy walnuts']},
-  {id:'almendra',n:['Almendra','Almond'],d:['Con almendras seleccionadas','With selected almonds']}
+  {id:'pecana',short:'PE',n:['Pecana','Pecan'],d:['Con pecanas seleccionadas','With selected pecans']},
+  {id:'nuez',short:'NU',n:['Nuez','Walnut'],d:['Con nueces crocantes','With crunchy walnuts']},
+  {id:'almendra',short:'AL',n:['Almendra','Almond'],d:['Con almendras seleccionadas','With selected almonds']}
 ];
 
 const PCT_META={
@@ -593,7 +672,6 @@ const TAB_TIERS=[
   {id:'basic',up:'BASIC',low:['(medio)','(medium)'],price:8},
   {id:'mini',up:'MINI',low:['(pequeño)','(small)'],price:4}
 ];
-const tabTierState={tab_sm:'premium',tab_cu:'premium',tab_ay:'premium'};
 
 const T={
   es:{
@@ -614,23 +692,26 @@ const T={
     tl1:'años: primeros chocolates con mi padre',tl2:'nace CHOCOSEB',tl3b:'Hoy',tl3:'chocolate gourmet de San Martín, Cusco y Ayacucho',
     pair:'Va bien con',from:'Usamos este cacao en',h_shop:'Productos',
     back:'← Volver al inicio',seeall:'Ver todos los productos',
-    optPct:'Porcentaje de cacao',optFlav:'Sabor',optSize:'Tamaño',
+    optBase:'Tipo de chocolate',optPct:'Porcentaje de cacao',optFlav:'Sabor',optSize:'Tamaño',
     licorQ:'¿Con licor?',licorYes:'Con licor',licorNo:'Sin licor',
     viewCart:'Ver pedido',added:'Agregado:',
     c1_t:'Chocolates individuales',c1_sub:'Trufas, chocotejas y bombones a S/ 2.50 c/u. Combínalos libremente en tu pedido.',
-    c2_t:'Crea tu propia caja',c2_sub:'Elige un único tipo de chocolate, su tamaño par (4 a 12 unidades), su porcentaje y sus sabores.',
+    c2_t:'Crea tu propia caja',c2_sub:'Elige un único tipo de chocolate, su tamaño par (4 a 12 unidades), su tipo de chocolate, porcentaje y sabores.',
     c3_t:'Tabletas de chocolate',c3_sub:'Cacao de San Martín, Cusco y Ayacucho en presentaciones PREMIUM, BASIC y MINI.',
     c4_t:'Bocados de chocolate',c4_sub:'Frutos secos bañados en chocolate gourmet del 50 % al 80 %.',
     cb_s1:'Paso 1',cb_h1:'Selecciona un único tipo para tu caja',
     cb_s2:'Paso 2',cb_h2:'Elige el tamaño de la caja (cantidades pares)',
-    cb_s3:'Paso 3',cb_h3:'Elige el porcentaje de cacao',
+    cb_s3:'Paso 3',cb_h3:'Elige el tipo de chocolate y porcentaje',
     cb_s4:'Paso 4',cb_h4:'Personaliza los sabores de tu caja',
     cb_s5:'Resumen',cb_h5:'Tu caja personalizada',
-    cb_typeLbl:'Tipo de caja',cb_pctLbl:'Porcentaje',cb_licorLbl:'Licor',cb_progLbl:'Progreso',cb_priceLbl:'Precio',
+    cb_visLbl:'Vista previa de tu caja',
+    cb_typeLbl:'Tipo de caja',cb_baseLbl:'Tipo de chocolate',cb_pctLbl:'Porcentaje',cb_licorLbl:'Licor',cb_progLbl:'Progreso',cb_priceLbl:'Precio',
     cb_addBtn:'Agregar caja al pedido',cb_empty:'Aún no seleccionas unidades.',
     cb_prog:'{used} de {cap} unidades seleccionadas',
     cb_need:'Faltan {rem} unidad(es) para completar {cap} unidades.',
-    cb_ready:'Caja completa y lista para agregar.'
+    cb_ready:'Caja completa y lista para agregar.',
+    specTitle:'Detalles del chocolate',specSub:'Actualizado según tu selección actual',
+    thProd:'Producto',thType:'Tipo de chocolate',thGrams:'Peso aprox.',thDet:'Detalles'
   },
   en:{
     n1:'Intensity',n2:'Chocolates',n3:'Origin',n4:'Story',n5:'Special dates',n6:'Contact',
@@ -650,23 +731,26 @@ const T={
     tl1:'years old: first chocolates with my father',tl2:'CHOCOSEB is born',tl3b:'Today',tl3:'gourmet chocolate from San Martín, Cusco and Ayacucho',
     pair:'Pairs well with',from:'We use this cacao in',h_shop:'Products',
     back:'← Back to home',seeall:'See all products',
-    optPct:'Cacao percentage',optFlav:'Flavor',optSize:'Size',
+    optBase:'Chocolate type',optPct:'Cacao percentage',optFlav:'Flavor',optSize:'Size',
     licorQ:'With liquor?',licorYes:'With liquor',licorNo:'No liquor',
     viewCart:'View order',added:'Added:',
     c1_t:'Chocolates individuales',c1_sub:'Truffles, chocotejas and bonbons at S/ 2.50 each. Mix freely in your order.',
-    c2_t:'Crea tu propia caja',c2_sub:'Pick one chocolate type, an even box size (4 to 12 units), percentage and flavors.',
+    c2_t:'Crea tu propia caja',c2_sub:'Pick one chocolate type, an even box size (4 to 12 units), chocolate base, percentage and flavors.',
     c3_t:'Tabletas de chocolate',c3_sub:'San Martín, Cusco and Ayacucho cacao in PREMIUM, BASIC and MINI sizes.',
     c4_t:'Bocados de chocolate',c4_sub:'Chocolate-covered nuts from 50% to 80% cacao.',
     cb_s1:'Step 1',cb_h1:'Select a single type for your box',
     cb_s2:'Step 2',cb_h2:'Choose box size (even quantities only)',
-    cb_s3:'Step 3',cb_h3:'Choose the cacao percentage',
+    cb_s3:'Step 3',cb_h3:'Choose chocolate type and percentage',
     cb_s4:'Step 4',cb_h4:'Customize your box flavors',
     cb_s5:'Summary',cb_h5:'Your custom box',
-    cb_typeLbl:'Box type',cb_pctLbl:'Percentage',cb_licorLbl:'Liquor',cb_progLbl:'Progress',cb_priceLbl:'Price',
+    cb_visLbl:'Box preview',
+    cb_typeLbl:'Box type',cb_baseLbl:'Chocolate type',cb_pctLbl:'Percentage',cb_licorLbl:'Liquor',cb_progLbl:'Progress',cb_priceLbl:'Price',
     cb_addBtn:'Add box to order',cb_empty:'No units selected yet.',
     cb_prog:'{used} of {cap} units selected',
     cb_need:'{rem} more unit(s) needed to reach {cap} units.',
-    cb_ready:'Box complete and ready to add.'
+    cb_ready:'Box complete and ready to add.',
+    specTitle:'Chocolate details',specSub:'Updated to match your current selection',
+    thProd:'Product',thType:'Chocolate type',thGrams:'Approx. weight',thDet:'Details'
   }
 };
 
@@ -677,14 +761,14 @@ const SHOP_TABS=[
   {id:'boc',key:'c4_t'}
 ];
 
-/* 1. Chocolates individuales (todos a S/ 2.50, con Pecana/Nuez/Almendra, 50%–80% y ¿Con licor?) */
+/* 1. Chocolates individuales */
 const IND_ITEMS=[
   {id:'ind_trufa',tag:'TRUFA',sub:['Unidad individual','Single unit'],n:['Trufas','Truffles'],p:2.5,d:['Suaves y delicadas, elaboradas pieza a pieza.','Soft and delicate, handcrafted piece by piece.']},
   {id:'ind_choco',tag:'CHOCOTEJA',sub:['Unidad individual','Single unit'],n:['Chocotejas','Chocotejas'],p:2.5,d:['Rellenas de pecana, nuez o almendra con cobertura fina.','Filled with pecan, walnut or almond in fine chocolate.']},
   {id:'ind_bombon',tag:'BOMBÓN',sub:['Unidad individual','Single unit'],n:['Bombones','Bonbons'],p:2.5,d:['Bocado gourmet relleno con acabado brillante.','Gourmet filled piece with a glossy finish.']}
 ];
 
-/* 2. Crea tu propia caja (exclusivamente 1 tipo, tamaños pares 4–12, precios vigentes con trufa a 2.50) */
+/* 2. Crea tu propia caja */
 const BOX_TYPES={
   trufas:{name:['Trufas','Truffles']},
   chocotejas:{name:['Chocotejas','Chocotejas']},
@@ -693,14 +777,14 @@ const BOX_TYPES={
 const EVEN_SIZES=[4,6,8,10,12];
 const BOX_PRICES={4:10,6:15,8:20,10:24,12:28};
 
-/* 3. Tabletas de chocolate (solo regiones: San Martín, Cusco, Ayacucho) */
+/* 3. Tabletas de chocolate */
 const TAB_ITEMS=[
   {id:'tab_sm',tag:'SAN MARTÍN',sub:['Cacao de selva alta','High-jungle cacao'],n:['Tableta San Martín','San Martín tablet'],d:['Notas frutales y florales, perfil suave y aromático.','Fruity, floral notes with a soft aromatic profile.']},
   {id:'tab_cu',tag:'CUSCO',sub:['Cacao de valle','Valley cacao'],n:['Tableta Cusco','Cusco tablet'],d:['Cuerpo redondo y elegante con matices tostados.','Round, elegant body with toasted nuances.']},
   {id:'tab_ay',tag:'AYACUCHO',sub:['Cacao con carácter','Bold cacao'],n:['Tableta Ayacucho','Ayacucho tablet'],d:['Perfil achocolatado y especiado de final largo.','Chocolatey, spiced profile with a long finish.']}
 ];
 
-/* 4. Bocados de chocolate (1 sola tarjeta con Pecana/Nuez/Almendra y 50%–80%) */
+/* 4. Bocados de chocolate */
 const BOC_ITEM={
   id:'boc_fs',tag:'50 g',sub:['50% – 80% cacao','50% – 80% cacao'],
   n:['Frutos secos bañados · 50 g','Chocolate-covered nuts · 50 g'],p:5.0,
@@ -813,6 +897,107 @@ function flavorOptionsHtml(l){
 function pctOptionsHtml(l){
   return [50,60,70,80].map(v=>`<option value="${v}%" ${v===70?'selected':''}>${v}% · ${PCT_META[v].name[l]}</option>`).join('');
 }
+function baseButtonsHtml(prodId, curBase, l){
+  return `<div class="baseGroup" id="bg_${prodId}">${BASES.map(b=>`<button type="button" class="baseBtn ${b.id===curBase?'on':''}" data-baseprod="${prodId}" data-baseval="${b.id}">${b.n[l]}</button>`).join('')}</div>`;
+}
+function liquorButtonsHtml(prodId, curLiq){
+  return LIQUORS.map(lq=>`<button type="button" class="liqBtn ${lq===curLiq?'on':''}" data-liqprod="${prodId}" data-liqval="${lq}">${lq}</button>`).join('');
+}
+
+/* ── Tablas dinámicas de detalles al pie de cada sección de compra ── */
+function buildSpecTable(rows){
+  return `
+    <div class="specHead">
+      <h3>${t('specTitle')}</h3>
+      <span>${t('specSub')}</span>
+    </div>
+    <div class="specTableWrap">
+      <table class="specTable">
+        <thead>
+          <tr>
+            <th>${t('thProd')}</th>
+            <th>${t('thType')}</th>
+            <th>${t('thGrams')}</th>
+            <th>${t('thDet')}</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${rows.map(r=>`<tr><td><strong>${r.prod}</strong></td><td><span class="specPill">${r.type}</span></td><td><span class="specG">${r.grams}</span></td><td>${r.det}</td></tr>`).join('')}
+        </tbody>
+      </table>
+    </div>`;
+}
+
+function renderSpecInd(){
+  const l=i();
+  const rows=IND_ITEMS.map(p=>{
+    const flEl=$('#fl_'+p.id), pctEl=$('#pct_'+p.id);
+    const flId=flEl?flEl.value:'pecana';
+    const flObj=FLAVORS.find(f=>f.id===flId)||FLAVORS[0];
+    const pct=pctEl?pctEl.value:'70%';
+    const bTxt=baseLabel(cardBaseState[p.id]||'dark');
+    const licTxt=cardLiqOn[p.id]?`${t('licorYes')} (${cardLiqVal[p.id]})`:t('licorNo');
+    return {
+      prod:p.n[l],
+      type:`${bTxt} · ${pct}`,
+      grams:`${GRAMS[p.id]} g / ${l===0?'und.':'unit'}`,
+      det:`${flObj.n[l]} · ${licTxt}`
+    };
+  });
+  $('#specInd').innerHTML=buildSpecTable(rows);
+}
+
+function renderSpecBox(){
+  const l=i(), tObj=BOX_TYPES[cbType];
+  const unitG=GRAMS.box[cbType]||20;
+  const totalG=unitG*cbSize;
+  const bTxt=baseLabel(cbBase);
+  const licTxt=cbLicor?`${t('licorYes')} (${cbLiqVal})`:t('licorNo');
+  const chosen=FLAVORS.filter(f=>(cbPick[f.id]||0)>0).map(f=>`${cbPick[f.id]}x ${f.n[l]}`).join(', ');
+  const rows=[{
+    prod:`${l===0?'Caja de':'Box of'} ${tObj.name[l]} (${cbSize} ${l===0?'und.':'units'})`,
+    type:`${bTxt} · ${cbPct}%`,
+    grams:`${totalG} g (${unitG} g c/u)`,
+    det:`${chosen||t('cb_empty')} · ${licTxt}`
+  }];
+  $('#specBox').innerHTML=buildSpecTable(rows);
+}
+
+function renderSpecTab(){
+  const l=i();
+  const rows=TAB_ITEMS.map(p=>{
+    const tierId=tabTierState[p.id]||'premium';
+    const tr=TAB_TIERS.find(x=>x.id===tierId)||TAB_TIERS[0];
+    const flEl=$('#fl_'+p.id), pctEl=$('#pct_'+p.id);
+    const flId=flEl?flEl.value:'pecana';
+    const flObj=FLAVORS.find(f=>f.id===flId)||FLAVORS[0];
+    const pct=pctEl?pctEl.value:'70%';
+    const bTxt=baseLabel(cardBaseState[p.id]||'dark');
+    return {
+      prod:`${p.n[l]} · ${tr.up} ${tr.low[l]}`,
+      type:`${bTxt} · ${pct}`,
+      grams:`${GRAMS.tab[tierId]} g`,
+      det:`${flObj.n[l]}`
+    };
+  });
+  $('#specTab').innerHTML=buildSpecTable(rows);
+}
+
+function renderSpecBoc(){
+  const l=i(), b=BOC_ITEM;
+  const flEl=$('#fl_'+b.id), pctEl=$('#pct_'+b.id);
+  const flId=flEl?flEl.value:'pecana';
+  const flObj=FLAVORS.find(f=>f.id===flId)||FLAVORS[0];
+  const pct=pctEl?pctEl.value:'70%';
+  const bTxt=baseLabel(cardBaseState[b.id]||'dark');
+  const rows=[{
+    prod:b.n[l],
+    type:`${bTxt} · ${pct}`,
+    grams:`${GRAMS.boc_fs} g`,
+    det:`${flObj.n[l]}`
+  }];
+  $('#specBoc').innerHTML=buildSpecTable(rows);
+}
 
 function renderShopPanels(){
   const l=i();
@@ -826,16 +1011,21 @@ function renderShopPanels(){
         <h3>${p.n[l]}</h3>
         <small>${p.d[l]}</small>
         <span class="price">${S(p.p)}</span>
+        <span class="optLbl">${t('optBase')}</span>
+        ${baseButtonsHtml(p.id, cardBaseState[p.id]||'dark', l)}
         <span class="optLbl">${t('optFlav')}</span>
-        <select id="fl_${p.id}">${flavorOptionsHtml(l)}</select>
+        <select id="fl_${p.id}" data-spec="ind">${flavorOptionsHtml(l)}</select>
         <span class="optLbl">${t('optPct')}</span>
-        <select id="pct_${p.id}">${pctOptionsHtml(l)}</select>
-        <label class="licorChk"><input type="checkbox" id="lic_${p.id}"><span>${t('licorQ')}</span></label>
+        <select id="pct_${p.id}" data-spec="ind">${pctOptionsHtml(l)}</select>
+        <div class="licorBox">
+          <label class="licorChk"><input type="checkbox" id="lic_${p.id}" data-lictog="${p.id}" ${cardLiqOn[p.id]?'checked':''}><span>${t('licorQ')}</span></label>
+          <div class="liqGroup" id="liqg_${p.id}" ${cardLiqOn[p.id]?'':'hidden'}>${liquorButtonsHtml(p.id, cardLiqVal[p.id])}</div>
+        </div>
         <div class="row"><button type="button" class="btn" data-addind="${p.id}">${t('add')}</button></div>
       </div>
     </div>`).join('');
 
-  /* 3. Tabletas por región (PREMIUM grande 12 / BASIC medio 8 / MINI pequeño 4) */
+  /* 3. Tabletas por región */
   $('#gridTab').innerHTML=TAB_ITEMS.map((p,idx)=>{
     const curTierId=tabTierState[p.id]||'premium';
     const curTier=TAB_TIERS.find(x=>x.id===curTierId)||TAB_TIERS[0];
@@ -854,16 +1044,18 @@ function renderShopPanels(){
                 <span>${tr.low[l]}</span>
               </button>`).join('')}
           </div>
+          <span class="optLbl">${t('optBase')}</span>
+          ${baseButtonsHtml(p.id, cardBaseState[p.id]||'dark', l)}
           <span class="optLbl">${t('optFlav')}</span>
-          <select id="fl_${p.id}">${flavorOptionsHtml(l)}</select>
+          <select id="fl_${p.id}" data-spec="tab">${flavorOptionsHtml(l)}</select>
           <span class="optLbl">${t('optPct')}</span>
-          <select id="pct_${p.id}">${pctOptionsHtml(l)}</select>
+          <select id="pct_${p.id}" data-spec="tab">${pctOptionsHtml(l)}</select>
           <div class="row"><button type="button" class="btn" data-addtab="${p.id}">${t('add')}</button></div>
         </div>
       </div>`;
   }).join('');
 
-  /* 4. Bocados de chocolate (una sola tarjeta) */
+  /* 4. Bocados de chocolate */
   const b=BOC_ITEM;
   $('#gridBoc').innerHTML=`
     <div class="pr cardAnim">
@@ -872,15 +1064,20 @@ function renderShopPanels(){
         <h3>${b.n[l]}</h3>
         <small>${b.d[l]}</small>
         <span class="price">${S(b.p)}</span>
+        <span class="optLbl">${t('optBase')}</span>
+        ${baseButtonsHtml(b.id, cardBaseState[b.id]||'dark', l)}
         <span class="optLbl">${t('optFlav')}</span>
-        <select id="fl_${b.id}">${flavorOptionsHtml(l)}</select>
+        <select id="fl_${b.id}" data-spec="boc">${flavorOptionsHtml(l)}</select>
         <span class="optLbl">${t('optPct')}</span>
-        <select id="pct_${b.id}">${pctOptionsHtml(l)}</select>
+        <select id="pct_${b.id}" data-spec="boc">${pctOptionsHtml(l)}</select>
         <div class="row"><button type="button" class="btn" data-addboc="${b.id}">${t('add')}</button></div>
       </div>
     </div>`;
 
   customBoxR();
+  renderSpecInd();
+  renderSpecTab();
+  renderSpecBoc();
   setShopTab(activeShopTab,false);
 }
 
@@ -906,7 +1103,7 @@ function setShopTab(tabId, animate=true){
   });
 }
 
-/* ── Crea tu propia caja ── */
+/* ── Crea tu propia caja + Vista visual de espacios ── */
 function cbUsedUnits(){return Object.values(cbPick).reduce((a,b)=>a+(b||0),0)}
 function clampCustomBox(){
   if(!(cbType in BOX_TYPES))cbType='trufas';
@@ -929,9 +1126,8 @@ function customBoxR(){
   const price=BOX_PRICES[cbSize];
 
   $('#cbTypeRow').innerHTML=Object.keys(BOX_TYPES).map(k=>`<button type="button" class="typeBtn ${k===cbType?'on':''}" data-cbtype="${k}">${BOX_TYPES[k].name[l]}</button>`).join('');
-
   $('#cbSizeRow').innerHTML=EVEN_SIZES.map(sz=>`<button type="button" class="sizeBtn ${sz===cbSize?'on':''}" data-cbsize="${sz}">${sz} ${l===0?'unidades':'units'} · ${S(BOX_PRICES[sz])}</button>`).join('');
-
+  $('#cbBaseRow').innerHTML=BASES.map(b=>`<button type="button" class="baseBtn ${b.id===cbBase?'on':''}" data-cbbase="${b.id}">${b.n[l]}</button>`).join('');
   $('#cbPctGrid').innerHTML=[50,60,70,80].map(v=>`<button type="button" class="pctBtn ${v===cbPct?'on':''}" data-cbpct="${v}"><b>${v}%</b><span>${PCT_META[v].name[l]}</span></button>`).join('');
   $('#cbPctHint').textContent=`${cbPct}% (${PCT_META[cbPct].name[l]}): ${PCT_META[cbPct].desc[l]}`;
 
@@ -941,9 +1137,35 @@ function customBoxR(){
   }).join('');
 
   $('#cbLicor').checked=cbLicor;
+  const cbLiqG=$('#cbLiqGroup');
+  cbLiqG.hidden=!cbLicor;
+  cbLiqG.innerHTML=LIQUORS.map(lq=>`<button type="button" class="liqBtn ${lq===cbLiqVal?'on':''}" data-cbliq="${lq}">${lq}</button>`).join('');
+
+  /* Construir los huecos visuales de la caja (4, 6, 8, 10, 12) */
+  const flatPieces=[];
+  FLAVORS.forEach(f=>{
+    const c=cbPick[f.id]||0;
+    for(let n=0;n<c;n++)flatPieces.push(f);
+  });
+  const slotsEl=$('#cbSlots');
+  slotsEl.className=`cbSlots s${cbSize}`;
+  let slotsHtml='';
+  for(let idx=0;idx<cbSize;idx++){
+    const piece=flatPieces[idx];
+    if(piece){
+      slotsHtml+=`<div class="cbSlot filled ${cbBase==='milk'?'milk':''}"><strong>${piece.short}</strong><span>${piece.n[l]}</span></div>`;
+    }else{
+      slotsHtml+=`<div class="cbSlot">${idx+1}</div>`;
+    }
+  }
+  slotsEl.innerHTML=slotsHtml;
+  $('#cbVisCount').textContent=`${used}/${cbSize}`;
+
+  const licTxt=cbLicor?`${t('licorYes')} (${cbLiqVal})`:t('licorNo');
   $('#cbSumType').textContent=tObj.name[l];
+  $('#cbSumBase').textContent=baseLabel(cbBase);
   $('#cbSumPct').textContent=`${cbPct}% · ${PCT_META[cbPct].name[l]}`;
-  $('#cbSumLicor').textContent=cbLicor?t('licorYes'):t('licorNo');
+  $('#cbSumLicor').textContent=licTxt;
   $('#cbSumProg').textContent=t('cb_prog').replace('{used}',used).replace('{cap}',cbSize);
   $('#cbSumPrice').textContent=S(price);
 
@@ -955,6 +1177,8 @@ function customBoxR(){
   const isValid=(cbSize%2===0)&&EVEN_SIZES.includes(cbSize)&&(used===cbSize);
   $('#cbAddBtn').disabled=!isValid;
   $('#cbStatus').textContent=isValid?t('cb_ready'):t('cb_need').replace('{rem}',rem).replace('{cap}',cbSize);
+
+  renderSpecBox();
 }
 
 /* ── Carrito y WhatsApp ── */
@@ -1088,7 +1312,7 @@ function route(){
   if(target)scrollExact(target,false);
 }
 
-/* ── Observador de elementos internos en portada (sin animar fondos) ── */
+/* ── Observador de elementos internos en portada ── */
 function initScrollReveal(){
   const els=document.querySelectorAll('#home .anim');
   if(!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('vis'));return}
@@ -1124,6 +1348,20 @@ document.addEventListener('click',e=>{
   else if(d.st!=null){changeStage(+d.st,0)}
   else if(d.nx||d.pv){go(d.nx?1:-1)}
   else if(d.shoptab){setShopTab(d.shoptab,true)}
+  else if(d.baseprod && d.baseval){
+    cardBaseState[d.baseprod]=d.baseval;
+    const grp=$('#bg_'+d.baseprod);
+    if(grp)grp.querySelectorAll('.baseBtn').forEach(btn=>btn.classList.toggle('on',btn.dataset.baseval===d.baseval));
+    if(d.baseprod.startsWith('ind_'))renderSpecInd();
+    else if(d.baseprod.startsWith('tab_'))renderSpecTab();
+    else renderSpecBoc();
+  }
+  else if(d.liqprod && d.liqval){
+    cardLiqVal[d.liqprod]=d.liqval;
+    const grp=$('#liqg_'+d.liqprod);
+    if(grp)grp.querySelectorAll('.liqBtn').forEach(btn=>btn.classList.toggle('on',btn.dataset.liqval===d.liqval));
+    renderSpecInd();
+  }
   else if(d.tabid && d.tier){
     tabTierState[d.tabid]=d.tier;
     const tr=TAB_TIERS.find(x=>x.id===d.tier);
@@ -1131,10 +1369,13 @@ document.addEventListener('click',e=>{
     if(grp)grp.querySelectorAll('.tierBtn').forEach(btn=>btn.classList.toggle('on',btn.dataset.tier===d.tier));
     const prEl=$('#price_'+d.tabid);
     if(prEl && tr)prEl.textContent=S(tr.price);
+    renderSpecTab();
   }
   else if(d.cbtype){cbType=d.cbtype;cbPick={};customBoxR()}
   else if(d.cbsize){const n=+d.cbsize;if(EVEN_SIZES.includes(n)){cbSize=n;customBoxR()}}
+  else if(d.cbbase){cbBase=d.cbbase;customBoxR()}
   else if(d.cbpct){cbPct=+d.cbpct;customBoxR()}
+  else if(d.cbliq){cbLiqVal=d.cbliq;customBoxR()}
   else if(d.cbplus){if(cbUsedUnits()<cbSize){cbPick[d.cbplus]=(cbPick[d.cbplus]||0)+1;customBoxR()}}
   else if(d.cbminus){if((cbPick[d.cbminus]||0)>0){cbPick[d.cbminus]-=1;if(!cbPick[d.cbminus])delete cbPick[d.cbminus];customBoxR()}}
   else if(b.id==='cbAddBtn'){
@@ -1142,12 +1383,13 @@ document.addEventListener('click',e=>{
     const used=cbUsedUnits();
     if(EVEN_SIZES.includes(cbSize)&&cbSize%2===0&&used===cbSize){
       const l=i(), tObj=BOX_TYPES[cbType], price=BOX_PRICES[cbSize];
-      const licTxt=cbLicor?t('licorYes'):t('licorNo');
+      const bTxt=baseLabel(cbBase);
+      const licTxt=cbLicor?`${t('licorYes')} (${cbLiqVal})`:t('licorNo');
       const mix=FLAVORS.filter(f=>(cbPick[f.id]||0)>0).map(f=>`${cbPick[f.id]}x ${f.n[l]}`).join(', ');
       const label=(l===0
-        ? `Caja de ${tObj.name[0]} (${cbSize} und. · ${cbPct}% · ${licTxt}): `
-        : `${tObj.name[1]} box (${cbSize} units · ${cbPct}% · ${licTxt}): `)+mix;
-      const k='box|'+cbType+'|'+cbSize+'|'+cbPct+'|'+(cbLicor?1:0)+'|'+FLAVORS.map(f=>cbPick[f.id]||0).join('-');
+        ? `Caja de ${tObj.name[0]} (${cbSize} und. · ${bTxt} ${cbPct}% · ${licTxt}): `
+        : `${tObj.name[1]} box (${cbSize} units · ${bTxt} ${cbPct}% · ${licTxt}): `)+mix;
+      const k='box|'+cbType+'|'+cbSize+'|'+cbBase+'|'+cbPct+'|'+(cbLicor?cbLiqVal:'0')+'|'+FLAVORS.map(f=>cbPick[f.id]||0).join('-');
       addCartEntry(k,price,label);
     }
   }
@@ -1155,13 +1397,16 @@ document.addEventListener('click',e=>{
     const p=IND_ITEMS.find(x=>x.id===d.addind);
     if(p){
       const l=i();
+      const bId=cardBaseState[p.id]||'dark';
+      const bTxt=baseLabel(bId);
       const flId=$('#fl_'+p.id).value;
       const flObj=FLAVORS.find(f=>f.id===flId)||FLAVORS[0];
       const pct=$('#pct_'+p.id).value;
-      const lic=$('#lic_'+p.id).checked;
-      const licTxt=lic?t('licorYes'):t('licorNo');
-      const lbl=`${p.n[l]} · ${flObj.n[l]} · ${pct} · ${licTxt}`;
-      addCartEntry(`ind|${p.id}|${flId}|${pct}|${lic?1:0}`,p.p,lbl);
+      const lic=!!cardLiqOn[p.id];
+      const liqChoice=cardLiqVal[p.id]||'Whisky';
+      const licTxt=lic?`${t('licorYes')} (${liqChoice})`:t('licorNo');
+      const lbl=`${p.n[l]} · ${bTxt} ${pct} · ${flObj.n[l]} · ${licTxt}`;
+      addCartEntry(`ind|${p.id}|${bId}|${flId}|${pct}|${lic?liqChoice:'0'}`,p.p,lbl);
     }
   }
   else if(d.addtab){
@@ -1170,20 +1415,24 @@ document.addEventListener('click',e=>{
       const l=i();
       const tierId=tabTierState[p.id]||'premium';
       const tr=TAB_TIERS.find(x=>x.id===tierId)||TAB_TIERS[0];
+      const bId=cardBaseState[p.id]||'dark';
+      const bTxt=baseLabel(bId);
       const flId=$('#fl_'+p.id).value;
       const flObj=FLAVORS.find(f=>f.id===flId)||FLAVORS[0];
       const pct=$('#pct_'+p.id).value;
-      const lbl=`${p.n[l]} · ${tr.up} ${tr.low[l]} · ${flObj.n[l]} · ${pct}`;
-      addCartEntry(`tab|${p.id}|${tierId}|${flId}|${pct}`,tr.price,lbl);
+      const lbl=`${p.n[l]} · ${tr.up} ${tr.low[l]} · ${bTxt} ${pct} · ${flObj.n[l]}`;
+      addCartEntry(`tab|${p.id}|${tierId}|${bId}|${flId}|${pct}`,tr.price,lbl);
     }
   }
   else if(d.addboc){
     const p=BOC_ITEM, l=i();
+    const bId=cardBaseState[p.id]||'dark';
+    const bTxt=baseLabel(bId);
     const flId=$('#fl_'+p.id).value;
     const flObj=FLAVORS.find(f=>f.id===flId)||FLAVORS[0];
     const pct=$('#pct_'+p.id).value;
-    const lbl=`${p.n[l]} · ${flObj.n[l]} · ${pct}`;
-    addCartEntry(`boc|${p.id}|${flId}|${pct}`,p.p,lbl);
+    const lbl=`${p.n[l]} · ${bTxt} ${pct} · ${flObj.n[l]}`;
+    addCartEntry(`boc|${p.id}|${bId}|${flId}|${pct}`,p.p,lbl);
   }
   else if(d.m){if(cart[d.m]){cart[d.m].q--;if(cart[d.m].q<=0)delete cart[d.m];cartR()}}
   else if(d.p){if(cart[d.p]){cart[d.p].q++;cartR()}}
@@ -1191,7 +1440,22 @@ document.addEventListener('click',e=>{
   else if(b.id==='close'){$('#drawer').classList.remove('open')}
 });
 
-$('#cbLicor').addEventListener('change',e=>{cbLicor=e.target.checked;customBoxR()});
+document.addEventListener('change',e=>{
+  if(e.target.id==='cbLicor'){cbLicor=e.target.checked;customBoxR();return}
+  const lid=e.target.dataset && e.target.dataset.lictog;
+  if(lid){
+    cardLiqOn[lid]=e.target.checked;
+    const grp=$('#liqg_'+lid);
+    if(grp)grp.hidden=!e.target.checked;
+    renderSpecInd();
+    return;
+  }
+  const sp=e.target.dataset && e.target.dataset.spec;
+  if(sp==='ind')renderSpecInd();
+  else if(sp==='tab')renderSpecTab();
+  else if(sp==='boc')renderSpecBoc();
+});
+
 addEventListener('keydown',e=>{if(e.key==='Escape'){closeMenu();$('#drawer').classList.remove('open')}});
 document.querySelectorAll('#drawer input,#drawer select').forEach(e=>e.addEventListener('input',cartR));
 
